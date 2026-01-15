@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CC's Music Screensaver</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    #bg-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .bg-image {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .bg-image.active {
+      opacity: 1;
+    }
+
+    /* Overlay moved to bottom-right corner */
+    .overlay {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.8rem 1.5rem;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      display: flex;
+      gap: 10px;
+    }
+
+    a {
+      color: #9fd3ff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+<div id="bg-container"></div>
+
+<div class="overlay">
+  <a href="https://suno.com/@curry21781" target="_blank" rel="noopener noreferrer">
+    CC's Music
+  </a>
+  <a href="https://open.spotify.com/?flow_ctx=ba6a2028-b9db-4a41-b15b-90a2ed30fb51%3A1768455094" target="_blank" rel="noopener noreferrer">
+    CC's Spotify
+  </a>
+  <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+    CC's YouTube
+  </a>
+</div>
+
+<script>
+  // 30 animal/nature backgrounds from Picsum
+  const backgrounds = [
+    "https://picsum.photos/id/237/1920/1080",
+    "https://picsum.photos/id/1062/1920/1080",
+    "https://picsum.photos/id/1025/1920/1080",
+    "https://picsum.photos/id/1074/1920/1080",
+    "https://picsum.photos/id/1071/1920/1080",
+    "https://picsum.photos/id/1070/1920/1080",
+    "https://picsum.photos/id/1069/1920/1080",
+    "https://picsum.photos/id/1068/1920/1080",
+    "https://picsum.photos/id/1067/1920/1080",
+    "https://picsum.photos/id/1066/1920/1080",
+    "https://picsum.photos/id/1065/1920/1080",
+    "https://picsum.photos/id/1064/1920/1080",
+    "https://picsum.photos/id/1063/1920/1080",
+    "https://picsum.photos/id/1061/1920/1080",
+    "https://picsum.photos/id/1060/1920/1080",
+    "https://picsum.photos/id/1059/1920/1080",
+    "https://picsum.photos/id/1058/1920/1080",
+    "https://picsum.photos/id/1057/1920/1080",
+    "https://picsum.photos/id/1056/1920/1080",
+    "https://picsum.photos/id/1055/1920/1080",
+    "https://picsum.photos/id/1054/1920/1080",
+    "https://picsum.photos/id/1053/1920/1080",
+    "https://picsum.photos/id/1052/1920/1080",
+    "https://picsum.photos/id/1051/1920/1080",
+    "https://picsum.photos/id/1050/1920/1080",
+    "https://picsum.photos/id/1049/1920/1080",
+    "https://picsum.photos/id/1048/1920/1080",
+    "https://picsum.photos/id/1047/1920/1080",
+    "https://picsum.photos/id/1046/1920/1080",
+    "https://picsum.photos/id/1045/1920/1080"
+  ];
+
+  const container = document.getElementById('bg-container');
+
+  backgrounds.forEach((url, i) => {
+    const div = document.createElement('div');
+    div.classList.add('bg-image');
+    if (i === 0) div.classList.add('active');
+    div.style.backgroundImage = `url('${url}')`;
+    container.appendChild(div);
+  });
+
+  const bgElements = document.querySelectorAll('.bg-image');
+  let currentIndex = 0;
+
+  function nextBackground() {
+    bgElements[currentIndex].classList.remove('active');
+    currentIndex = (currentIndex + 1) % bgElements.length;
+    bgElements[currentIndex].classList.add('active');
+  }
+
+  setInterval(nextBackground, 30000); // change every 30 seconds
+</script>
+
+</body>
+</html>
